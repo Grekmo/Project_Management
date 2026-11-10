@@ -193,6 +193,13 @@
                     >
                         Back
                     </RouterLink>
+                    <button
+                        @click="exportPDF"
+                        class="btn btn-danger"
+                    >
+                        <i class="bi bi-file-pdf-fill me-2"></i>
+                        Export PDF
+                    </button>
                     <RouterLink
                         :to="{name:'admin.edit.projects',params:{id:projects.id}}"
                         class="btn btn-warning"
@@ -249,6 +256,30 @@
                 return date.split('T')[0];
             },
 
+            exportPDF() {
+                api.get(`/admin/projects/${this.projects.id}/pdf`, {
+                    responseType: 'blob' // blob Type Response dyal axios khassa bl PDF
+                })
+                .then(response => {
+                    const file = new Blob([response.data], {
+                        type: 'application/pdf'
+                    });
+                    
+                    const fileURL = window.URL.createObjectURL(file);
+
+                    const link = document.createElement('a');
+                    link.href = fileURL;
+                    link.download = `project-${this.projects.id}.pdf`;
+
+                    link.click();
+
+                    window.URL.revokeObjectURL(fileURL);
+                })
+                .catch(error => {
+                    console.log(error.response.data.message);
+                });
+            },
+
             getProject(projectID) {
                 api.get(`/projects/${projectID}`)
                 .then( res => {
@@ -259,7 +290,7 @@
                     console.log(error.response.data.message);
                     
                 })
-            }
+            },
         },
         
     }

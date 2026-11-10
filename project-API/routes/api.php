@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminPDFController;
 use App\Http\Controllers\AIController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\DashboardController;
@@ -63,6 +64,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
 /*------------- ROLE ADMIN -------------- */
 Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
+    
+
+    //PDF
+    Route::get('/admin/projects/{id}/pdf', [AdminPDFController::class, 'export']);
 
     Route::get('/dashboard',[DashboardController::class,'index']);
     // users

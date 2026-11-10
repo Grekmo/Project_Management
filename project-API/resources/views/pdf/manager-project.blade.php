@@ -1,19 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Project Report</title>
 
     <style>
         @page {
-            margin: 35px 40px;
+            margin: 28px 32px 38px;
         }
 
         body {
             font-family: DejaVu Sans, sans-serif;
-            font-size: 11px;
+            font-size: 9px;
             color: #334155;
-            line-height: 1.6;
+            line-height: 1.45;
         }
 
         * {
@@ -21,358 +21,480 @@
         }
 
         /* HEADER */
+
         .header {
-            background-color: #20364D;
-            color: white;
-            padding: 25px;
-            margin-bottom: 25px;
+            background: #172b4d;
+            color: #ffffff;
+            padding: 17px 19px;
+            margin-bottom: 17px;
         }
 
-        .header-label {
-            color: #B8C9D8;
-            font-size: 9px;
-            letter-spacing: 1.5px;
+        .header-top {
+            color: #b8c8df;
+            font-size: 8px;
+            letter-spacing: 1px;
             text-transform: uppercase;
         }
 
         .header h1 {
-            color: white;
-            font-size: 25px;
-            margin: 10px 0;
+            font-size: 21px;
+            margin: 7px 0 4px;
+            color: #ffffff;
         }
 
-        .header-date {
-            color: #D5E0E9;
-            font-size: 10px;
-        }
-
-        .report-tag {
-            display: inline-block;
-            background-color: #36536F;
-            color: white;
-            padding: 5px 10px;
+        .header-description {
+            color: #d2dbea;
             font-size: 9px;
-            letter-spacing: 1px;
         }
 
-        /* SECTIONS */
+        .header-meta {
+            margin-top: 13px;
+            padding-top: 9px;
+            border-top: 1px solid #405572;
+            color: #d2dbea;
+            font-size: 8px;
+        }
+
+        /* SECTION */
+
         .section {
-            margin-top: 23px;
+            margin-bottom: 17px;
+        }
+
+        .section-header {
+            border-bottom: 1px solid #dce3ec;
+            padding-bottom: 6px;
+            margin-bottom: 9px;
         }
 
         .section-title {
-            color: #20364D;
-            font-size: 14px;
-            font-weight: bold;
-            border-bottom: 2px solid #E2E8F0;
-            padding-bottom: 7px;
-            margin-bottom: 14px;
-        }
-
-        /* PROJECT INFO */
-        .info-grid {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 8px;
-            margin-left: -8px;
-        }
-
-        .info-box {
-            background-color: #F1F5F9;
-            padding: 12px;
-            width: 50%;
-        }
-
-        .info-label {
-            color: #64748B;
-            font-size: 9px;
-            text-transform: uppercase;
-            margin-bottom: 5px;
-        }
-
-        .info-value {
-            color: #20364D;
+            color: #172b4d;
             font-size: 11px;
             font-weight: bold;
         }
 
-        .description {
-            background-color: #F8FAFC;
-            border-left: 3px solid #36536F;
-            padding: 12px;
-            margin-top: 10px;
+        .section-subtitle {
+            color: #94a3b8;
+            font-size: 8px;
+            margin-top: 2px;
         }
 
-        /* MANAGER */
-        .manager-box {
-            background-color: #F1F5F9;
-            padding: 13px;
+        /* OVERVIEW */
+
+        .overview {
+            width: 100%;
+            border-collapse: collapse;
         }
 
-        .manager-name {
-            color: #20364D;
-            font-size: 12px;
+        .overview td {
+            width: 50%;
+            padding: 6px 10px 6px 0;
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        .field-label {
+            color: #94a3b8;
+            font-size: 8px;
+            display: block;
+        }
+
+        .field-value {
+            color: #26364a;
+            font-weight: bold;
+            font-size: 9px;
+        }
+
+        /* PERFORMANCE */
+
+        .performance {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 5px 0;
+            margin: 0 -5px;
+        }
+
+        .performance td {
+            width: 25%;
+            padding: 9px;
+            background: #f4f7fb;
+            border: 1px solid #e8edf4;
+        }
+
+        .number {
+            color: #172b4d;
+            font-size: 19px;
             font-weight: bold;
         }
 
-        .manager-email {
-            color: #64748B;
-            font-size: 10px;
-        }
-
-        /* TABLES */
-        table.data-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-
-        .data-table th {
-            background-color: #20364D;
-            color: white;
-            font-size: 9px;
-            text-align: left;
-            padding: 10px 8px;
+        .metric-label {
+            color: #8492a6;
+            font-size: 7px;
             text-transform: uppercase;
         }
 
+        .progress-row {
+            margin-top: 11px;
+        }
+
+        .progress-info {
+            margin-bottom: 5px;
+        }
+
+        .progress-track {
+            background: #e8edf4;
+            height: 7px;
+            width: 100%;
+        }
+
+        .progress-fill {
+            height: 7px;
+            background: #4569a5;
+        }
+
+        /* TABLES */
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead {
+            display: table-header-group;
+        }
+
+        .data-table th {
+            background: #f0f3f8;
+            color: #64748b;
+            text-align: left;
+            padding: 8px 7px;
+            font-size: 7px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #dce3ec;
+        }
+
         .data-table td {
-            border-bottom: 1px solid #E2E8F0;
-            padding: 9px 8px;
-            font-size: 10px;
-        }
-
-        .data-table tr:nth-child(even) {
-            background-color: #F8FAFC;
-        }
-
-        .empty {
-            color: #94A3B8;
-            font-style: italic;
-            padding: 12px;
-            background-color: #F8FAFC;
-        }
-
-        /* STATUS */
-        .status {
-            display: inline-block;
-            padding: 3px 7px;
-            font-size: 9px;
-            font-weight: bold;
-        }
-
-        .status-completed {
-            background-color: #DCFCE7;
-            color: #166534;
-        }
-
-        .status-in-progress {
-            background-color: #DBEAFE;
-            color: #1D4ED8;
-        }
-
-        .status-pending {
-            background-color: #FEF3C7;
-            color: #92400E;
-        }
-
-        .status-other {
-            background-color: #E2E8F0;
-            color: #475569;
-        }
-
-        /* FOOTER */
-        .footer {
-            border-top: 1px solid #E2E8F0;
-            margin-top: 35px;
-            padding-top: 10px;
-            color: #94A3B8;
+            padding: 8px 7px;
+            border-bottom: 1px solid #e9edf2;
             font-size: 8px;
-            text-align: center;
         }
 
         .data-table tr {
             page-break-inside: avoid;
+        }
+
+        /* STATUS */
+
+        .status {
+            font-weight: bold;
+        }
+
+        .status-completed {
+            color: #16845b;
+        }
+
+        .status-pending {
+            color: #b7791f;
+        }
+
+        .status-progress {
+            color: #3477bd;
+        }
+
+        .status-other {
+            color: #64748b;
+        }
+
+        .empty {
+            padding: 10px;
+            background: #f8fafc;
+            color: #94a3b8;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            position: fixed;
+            bottom: -25px;
+            left: 0;
+            right: 0;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 6px;
+            color: #94a3b8;
+            font-size: 7px;
         }
     </style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <div class="header">
-        <div class="header-label">
-            Project Management System
-        </div>
-        <h1>{{ $project->name }}</h1>
-        <div class="header-date">
-            PROJECT REPORT |
-            Generated on {{ now()->format('d/m/Y') }}
-        </div>
-        <br>
-        <span class="report-tag">PROJECT DETAILS</span>
+@php
+    $tasks = $project->tasks;
+
+    $totalTasks = $tasks->count();
+
+    $completedTasks = $tasks->where('status', 'completed')->count();
+
+    $pendingTasks = $tasks->where('status', 'pending')->count();
+
+    $inProgressTasks = $tasks->where('status', 'in_progress')->count();
+
+    $progress = $totalTasks > 0 ? round(($completedTasks / $totalTasks) * 100) : 0;
+@endphp
+
+{{-- PROJECT HEADER --}}
+
+<div class="header">
+    <div class="header-top">
+        Project Management System / Project Report
     </div>
 
+    <h1>{{ $project->name }}</h1>
 
-    <!-- PROJECT INFORMATION -->
-    <div class="section">
-        <div class="section-title">
-            01. Project Information
+    <div class="header-description">
+        {{ $project->description ?? 'No project description available.' }}
+    </div>
+
+    <div class="header-meta">
+        PROJECT #{{ $project->id }}
+        &nbsp;&nbsp; | &nbsp;&nbsp;
+        GENERATED {{ now()->format('d M Y') }}
+        &nbsp;&nbsp; | &nbsp;&nbsp;
+        {{ strtoupper($project->status ?? 'N/A') }}
+    </div>
+</div>
+
+
+{{-- PROJECT OVERVIEW --}}
+
+<div class="section">
+
+    <div class="section-header">
+        <div class="section-title">Project Overview</div>
+        <div class="section-subtitle">
+            General project information and ownership
         </div>
-        <table class="info-grid">
+    </div>
+
+    <table class="overview">
+        <tr>
+            <td>
+                <span class="field-label">Project Manager</span>
+                <span class="field-value">
+                    {{ $project->manager->name ?? 'Not assigned' }}
+                </span>
+            </td>
+
+            <td>
+                <span class="field-label">Manager Email</span>
+                <span class="field-value">
+                    {{ $project->manager->email ?? 'N/A' }}
+                </span>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <span class="field-label">Start Date</span>
+                <span class="field-value">
+                    {{ $project->start_date?->format('d M Y') ?? 'N/A' }}
+                </span>
+            </td>
+
+            <td>
+                <span class="field-label">End Date</span>
+                <span class="field-value">
+                    {{ $project->end_date?->format('d M Y') ?? 'N/A' }}
+                </span>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <span class="field-label">Team Members</span>
+                <span class="field-value">
+                    {{ $project->employees->count() }} Employees
+                </span>
+            </td>
+
+            <td>
+                <span class="field-label">Total Tasks</span>
+                <span class="field-value">
+                    {{ $totalTasks }} Tasks
+                </span>
+            </td>
+        </tr>
+    </table>
+
+</div>
+
+
+{{-- PERFORMANCE --}}
+
+<div class="section">
+
+    <div class="section-header">
+        <div class="section-title">Project Performance</div>
+        <div class="section-subtitle">
+            Task completion and current workload
+        </div>
+    </div>
+
+    <table class="performance">
+        <tr>
+            <td>
+                <div class="number">{{ $totalTasks }}</div>
+                <div class="metric-label">Total Tasks</div>
+            </td>
+
+            <td>
+                <div class="number">{{ $completedTasks }}</div>
+                <div class="metric-label">Completed</div>
+            </td>
+
+            <td>
+                <div class="number">{{ $inProgressTasks }}</div>
+                <div class="metric-label">In Progress</div>
+            </td>
+
+            <td>
+                <div class="number">{{ $pendingTasks }}</div>
+                <div class="metric-label">Pending</div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="progress-row">
+        <table width="100%">
             <tr>
-                <td class="info-box">
-                    <div class="info-label">Project Status</div>
-                    <div class="info-value">
-                        {{ ucfirst(str_replace('_', ' ', $project->status)) }}
-                    </div>
+                <td>
+                    <strong>Completion Rate</strong>
                 </td>
-
-                <td class="info-box">
-                    <div class="info-label">Project Manager</div>
-
-                    <div class="info-value">
-                        {{ $project->manager?->name ?? 'Not assigned' }}
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td class="info-box">
-                    <div class="info-label">Start Date</div>
-                    <div class="info-value">
-                        {{ $project->start_date ?? 'Not specified' }}
-                    </div>
-                </td>
-
-                <td class="info-box">
-                    <div class="info-label">End Date</div>
-                    <div class="info-value">
-                        {{ $project->end_date ?? 'Not specified' }}
-                    </div>
+                <td align="right">
+                    <strong>{{ $progress }}%</strong>
                 </td>
             </tr>
         </table>
-        <div class="description">
-            <div class="info-label">Project Description</div>
 
-            {{ $project->description ?? 'No description available.' }}
+        <div class="progress-track">
+            <div class="progress-fill"
+                 style="width: {{ $progress }}%;">
+            </div>
         </div>
     </div>
 
+</div>
 
-    <!-- MANAGER INFORMATION -->
-    <div class="section">
-        <div class="section-title">
-            02. Manager Information
+
+{{-- TEAM --}}
+
+<div class="section">
+
+    <div class="section-header">
+        <div class="section-title">Project Team</div>
+        <div class="section-subtitle">
+            Employees assigned to this project
         </div>
-        @if($project->manager)
-            <div class="manager-box">
-                <div class="manager-name">
-                    {{ $project->manager->name }}
-                </div>
-                <div class="manager-email">
-                    {{ $project->manager->email }}
-                </div>
-            </div>
-        @else
-            <div class="empty">
-                No manager assigned to this project.
-            </div>
-        @endif
     </div>
 
-    <!-- EMPLOYEES -->
-    <div class="section">
-        <div class="section-title">
-            03. Project Team
-        </div>
-        @if($project->employees->count() > 0)
+    @if($project->employees->count() > 0)
 
-            <table class="data-table">
-                <thead>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th width="8%">#</th>
+                    <th width="42%">Employee Name</th>
+                    <th width="50%">Email Address</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach($project->employees as $index => $employee)
                     <tr>
-                        <th width="10%">#</th>
-                        <th width="40%">Employee Name</th>
-                        <th width="50%">Email Address</th>
+                        <td>{{ $index + 1 }}</td>
+                        <td><strong>{{ $employee->name }}</strong></td>
+                        <td>{{ $employee->email }}</td>
                     </tr>
-                </thead>
+                @endforeach
+            </tbody>
+        </table>
 
-                <tbody>
-                    @foreach($project->employees as $index => $employee)
-                        <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td>{{ $employee->name }}</td>
-                            <td>{{ $employee->email }}</td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        @else
-            <div class="empty">
-                No employees assigned to this project.
-            </div>
-        @endif
-    </div>
+    @else
+        <div class="empty">No employees assigned to this project.</div>
+    @endif
 
-    <!-- TASKS -->
-    <div class="section">
-        <div class="section-title">
-            04. Project Tasks
+</div>
+
+
+{{-- TASKS --}}
+
+<div class="section">
+
+    <div class="section-header">
+        <div class="section-title">Task Register</div>
+        <div class="section-subtitle">
+            Task assignments, priorities and deadlines
         </div>
-        @if($project->tasks->count() > 0)
+    </div>
 
-            <table class="data-table">
-                <thead>
+    @if($tasks->count() > 0)
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th width="7%">#</th>
+                    <th width="33%">Task Name</th>
+                    <th width="25%">Assigned To</th>
+                    <th width="19%">Status</th>
+                    <th width="16%">End Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach($tasks as $index => $task)
+                    @php
+                        $statusClass = match ($task->status) {
+                            'completed' => 'status-completed',
+                            'pending' => 'status-pending',
+                            'in_progress' => 'status-progress',
+                            default => 'status-other',
+                        };
+                    @endphp
+
                     <tr>
-                        <th width="6%">#</th>
-                        <th width="27%">Task Name</th>
-                        <th width="20%">Status</th>
-                        <th width="27%">Assigned Employee</th>
-                        <th width="20%">End Date</th>
+                        <td>{{ $index + 1 }}</td>
+                        <td>
+                            <strong>{{ $task->name }}</strong>
+                        </td>
+                        <td>
+                            {{ $task->employee->name ?? 'Unassigned' }}
+                        </td>
+                        <td>
+                            <span class="status {{ $statusClass }}">
+                                {{ ucfirst(str_replace('_', ' ', $task->status)) }}
+                            </span>
+                        </td>
+                        <td>
+                            {{ $task->end_date?->format('d M Y') ?? 'N/A' }}
+                        </td>
                     </tr>
-                </thead>
+                @endforeach
+            </tbody>
+        </table>
 
-                <tbody>
-                    @foreach($project->tasks as $index => $task)
-                        @php
-                            $statusClass = match($task->status) {
-                                'completed' => 'status-completed',
-                                'in_progress' => 'status-in-progress',
-                                'pending' => 'status-pending',
-                                default => 'status-other',
-                            };
-                        @endphp
+    @else
+        <div class="empty">No tasks available for this project.</div>
+    @endif
 
-                        <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td>{{ $task->name }}</td>
-                            <td>
-                                <span class="status {{ $statusClass }}">
-                                    {{ ucfirst(str_replace('_', ' ', $task->status)) }}
-                                </span>
-                            </td>
-                            <td>
-                                {{ $task->employee?->name ?? 'Not assigned' }}
-                            </td>
-                            <td>
-                                {{ $task->end_date ?? 'Not specified' }}
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        @else
-            <div class="empty">
-                No tasks available for this project.
-            </div>
-        @endif
-    </div>
+</div>
 
-    <!-- FOOTER -->
-    <div class="footer">
-        PROJECT MANAGEMENT SYSTEM
-        &nbsp; | &nbsp;
-        CONFIDENTIAL PROJECT REPORT
-    </div>
+
+<div class="footer">
+    PROJECT MANAGEMENT SYSTEM
+    &nbsp; | &nbsp;
+    CONFIDENTIAL DOCUMENT
+    &nbsp; | &nbsp;
+    PR-{{ $project->id }}
+</div>
+
 </body>
 </html>

@@ -255,7 +255,7 @@
 
             exportPDF() {
                 api.get(`/manager/projects/${this.projects.id}/pdf`, {
-                    responseType: 'blob'
+                    responseType: 'blob' // blob Type Response dyal axios khassa bl PDF
                 })
                 .then(response => {
                     const file = new Blob([response.data], {
