@@ -16,9 +16,15 @@ class AIController extends Controller
         $request->validate([
             'project_id' => 'nullable|exists:projects,id',
             'message' => 'required|string',
+            'conversation_id' => 'nullable|exists:ai_conversations,id',
         ]);
 
         $user = auth()->user();
+        
+        $conversation = null;
+        if ($request->conversation_id) {
+            $conversation = AIConversation::where('id', $request->conversation_id)->where('user_id', $user->id)->firstOrFail();
+        }
 
         if ($request->has('project_id')) {
 
@@ -53,6 +59,7 @@ class AIController extends Controller
         foreach ($projects as $project) {
             $prompt .= " PROJECT : 
             Name : {$project->name} 
+            Status : {$project->status}
             Description : {$project->description} 
             Manager : {$project->manager?->name} 
             TASKS : "; 
@@ -83,8 +90,10 @@ class AIController extends Controller
         If the user asks about their own tasks, use the Current User name and compare it with the Employee field.
         If no project was selected, consider all available projects.
         If a project was selected, consider only that project.";
+        
+        set_time_limit(90);
 
-        $response = Http::post(
+        $response = Http::timeout(75)->connectTimeout(10)->post(
             'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=' . env('GEMINI_API_KEY'),
             [
                 'contents' => [
@@ -107,9 +116,37 @@ class AIController extends Controller
         }
 
         $response = $response->json();
+        $aiResponse = $response['candidates'][0]['content']['parts'][0]['text'] ?? null;
+        if (!$aiResponse) {
+            return response()->json([
+                'message' => 'Invalid response from Gemini API.'
+            ], 502);
+        }
+        // Create conversation if it does not exist
+        if (!$conversation) {
+            $conversation = AIConversation::create([
+                'user_id' => $user->id,
+                'title' => \Illuminate\Support\Str::limit($request->message, 50),
+            ]);
+        }
+        // Save user message
+        AIMessage::create([
+            'conversation_id' => $conversation->id,
+            'sender' => 'user',
+            'message' => $request->message,
+        ]);
+        // Save AI response
+        AIMessage::create([
+            'conversation_id' => $conversation->id,
+            'sender' => 'ai',
+            'message' => $aiResponse,
+        ]);
 
+        // Update conversation date
+        $conversation->touch();
         return response()->json([
-            'response' => $response['candidates'][0]['content']['parts'][0]['text'],
+            'conversation_id' => $conversation->id,
+            'response' => $aiResponse,
         ]);
     }
 

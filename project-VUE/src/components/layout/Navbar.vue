@@ -158,12 +158,11 @@
                     <li>
                         <button
                             class="btn btn-light dropdown-item text-danger"
-                            aria-expanded="false"
                             type="button"
-                            @click="logOut"
+                            data-bs-toggle="modal"
+                            data-bs-target="#logoutModal"
                         >
                             <i class="bi bi-box-arrow-right me-2"></i>
-
                             Logout
                         </button>
                     </li>
@@ -171,6 +170,60 @@
             </div>
         </div>
     </nav>
+    <div
+        class="modal fade"
+        id="logoutModal"
+        tabindex="-1"
+        aria-labelledby="logoutModalLabel"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="logoutModalLabel">
+                        Confirm Logout
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                    ></button>
+                </div>
+
+                <div class="modal-body text-center py-4">
+                    <i class="bi bi-box-arrow-right text-danger fs-1 mb-3"></i>
+
+                    <h5>Are you sure?</h5>
+
+                    <p class="text-muted mb-0">
+                        Are you sure you want to log out from your account?
+                    </p>
+                </div>
+
+                <div class="modal-footer">
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        data-bs-dismiss="modal"
+                        @click="logOut"
+                    >
+                        Yes, Logout
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
 </template>
 
 <script>
@@ -346,29 +399,23 @@
             return word.charAt(0).toUpperCase()+word.slice(1);
         },
 
-      logOut() {
+        logOut() {
 
-        if (!confirm('Are you sure you want to log out?') ) {
-          return;
+            api.post('/logout')
+            .then((res) => {
+
+                const data = res.data;
+                console.log(data);
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                toast.success('Logged out successfully.');
+                this.$router.push('/login');
+            })
+            .catch((error) => {
+                console.log(error.response);
+                alert('An error occurred while logging out.');
+            });
         }
-
-        api.post('/logout')
-        .then((res) => {
-         
-          const data = res.data;
-          console.log(data);
-
-          localStorage.removeItem('token');
-          localStorage.removeItem('user');
-          toast.success('Logged out successfully.');
-          this.$router.push('/login');
-
-        })
-        .catch((error) => {
-          console.log(error.response);
-          alert('An error occurred while logging out.');
-        });
-      }
     }
   }
 </script>

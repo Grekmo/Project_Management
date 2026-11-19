@@ -52,6 +52,7 @@ class AuthController extends Controller
             'user' => ['user_id' => $user->id, 'name' => $user->name, 'role' => $user->role]
         ], 200);
     }
+    
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
@@ -59,6 +60,7 @@ class AuthController extends Controller
             'message' => 'Logged out Successfully',
         ]);
     }
+
     public function register(Request $request)
     {
         
