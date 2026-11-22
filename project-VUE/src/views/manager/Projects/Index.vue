@@ -44,7 +44,7 @@
                             <tbody>
                                 <tr v-for="project in projects" :key="project.id">
                                     <td class="fw-bold">
-                                        #{{ project.id }}
+                                        {{ project.id }}
                                     </td>
                                     <td class="fw-semibold">
                                         {{ project.name }}
