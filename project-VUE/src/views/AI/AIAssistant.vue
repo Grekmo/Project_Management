@@ -5,7 +5,6 @@
                 <i class="bi bi-robot me-2"></i>
                 AI Assistant
             </h2>
-
             <p class="text-muted mb-0">
                 Ask the AI about your project and its tasks.
             </p>

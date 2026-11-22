@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
+use App\Notifications\ManagerAllTasksCompletedNotification;
 use App\Notifications\TaskAssignedToNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -248,6 +249,12 @@ class TaskController extends Controller
                         'new_status' => $task->status,
                     ]
                 );
+                $allTasksCompleted = $project->tasks()->where('status', '!=', 'completed')->doesntExist();
+                $manager = $project->manager;
+                if ($allTasksCompleted){
+                    // Send notification to the manager that all tasks are completed
+                    $manager->notify(new ManagerAllTasksCompletedNotification($project));
+                }
             }
             return response()->json([
                 'status' => 200,

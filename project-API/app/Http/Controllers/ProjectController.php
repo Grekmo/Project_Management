@@ -345,8 +345,7 @@ class ProjectController extends Controller
                     foreach ($admins as $admin) {
                         $admin->notify(new ProjectCompletedNotification($project));
                     }
-                }
-                
+                }  
                 system_log(
                     'updated',
                     'Project',

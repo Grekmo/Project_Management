@@ -9,26 +9,6 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    /* 
-        auth:sanctum
-
-        كتتأكد:
-
-        واش user راه داير login؟
-
-        كتجيب:
-
-        auth()->user()
-
-        🛡️ Policy
-
-        كتسول:
-
-        واش هاد user يقدر يدير هاد action؟
-
-        📌 Policy ما تخدمش بلا auth
-        حيت خاصها user معروف.
-    */
     public function login(Request $request) 
     {
         //dd('controller reached');
