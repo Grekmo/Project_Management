@@ -143,7 +143,7 @@
           
           //Enregister les informations dyal user w token . f localStorage kat9bel ghir type string w user 3endna object
           localStorage.setItem('token', data.token);
-          localStorage.setItem('user', JSON.stringify(user));
+          localStorage.setItem('user', JSON.stringify(user));  
 
           toast.success(res.data.message);
           console.log(data);

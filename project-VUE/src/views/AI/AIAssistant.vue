@@ -249,6 +249,7 @@
                 this.editingConversationId = null;
                 this.editingTitle = '';
             },
+            
             async renameConversation(id, title) {
                 if (!this.editingTitle.trim()) {
                     return;
